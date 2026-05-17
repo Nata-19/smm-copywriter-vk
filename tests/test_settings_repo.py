@@ -29,3 +29,9 @@ def test_get_all_returns_every_pair():
     repo.set("a", "1")
     repo.set("b", "2")
     assert repo.get_all() == {"a": "1", "b": "2"}
+
+
+def test_get_empty_string_value_is_not_default():
+    repo = SettingsRepository()
+    repo.set("blank", "")
+    assert repo.get("blank", "fallback") == ""
