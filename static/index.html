@@ -1,3 +1,47 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="UTF-8"><title>Загрузка…</title></head>
-<body>Загрузка…</body></html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>СММ-копирайтер для ВКонтакте</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header><h1>СММ-копирайтер для ВКонтакте</h1></header>
+  <main>
+    <section class="card">
+      <h2>Настройки</h2>
+      <form id="settings-form">
+        <label>AI-провайдер
+          <select name="ai_provider">
+            <option value="gigachat">GigaChat</option>
+            <option value="grok">Grok</option>
+          </select>
+        </label>
+        <label>Ключ авторизации GigaChat
+          <input type="text" name="gigachat_auth_key"
+                 placeholder="Authorization key из личного кабинета GigaChat">
+        </label>
+        <label>Ключ API Grok (опционально, понадобится позже)
+          <input type="text" name="grok_api_key">
+        </label>
+        <label>Адрес прокси для Grok (опционально)
+          <input type="text" name="proxy_url" placeholder="http://...">
+        </label>
+        <label>Токен сообщества ВКонтакте (понадобится позже)
+          <input type="text" name="vk_token">
+        </label>
+        <label>ID сообщества ВКонтакте (понадобится позже)
+          <input type="text" name="vk_group_id">
+        </label>
+        <div class="buttons">
+          <button type="submit">Сохранить</button>
+          <button type="button" id="test-btn">Проверить подключение</button>
+        </div>
+      </form>
+      <p id="status" class="status"></p>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
