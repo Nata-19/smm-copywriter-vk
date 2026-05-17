@@ -36,3 +36,18 @@ def test_test_connection_reports_error_without_key():
     body = resp.json()
     assert body["ok"] is False
     assert "GigaChat" in body["error"]
+
+
+def test_test_connection_reports_success_with_working_provider(monkeypatch):
+    class FakeProvider:
+        def test_connection(self):
+            pass
+
+    monkeypatch.setattr(
+        "app.routes.settings_routes.get_provider",
+        lambda repo: FakeProvider(),
+    )
+    client = TestClient(create_app())
+    resp = client.post("/api/settings/test")
+    assert resp.status_code == 200
+    assert resp.json() == {"ok": True}
