@@ -1,4 +1,5 @@
 import pytest
+import httpx
 
 from app.providers.gigachat import GigaChatProvider, GigaChatError
 
@@ -64,3 +65,13 @@ def test_test_connection_raises_on_bad_key(monkeypatch):
     provider = GigaChatProvider(auth_key="bad-key")
     with pytest.raises(GigaChatError):
         provider.test_connection()
+
+
+def test_generate_raises_on_network_error(monkeypatch):
+    def fake_post(url, **kwargs):
+        raise httpx.ConnectError("сеть недоступна")
+
+    monkeypatch.setattr("app.providers.gigachat.httpx.post", fake_post)
+    provider = GigaChatProvider(auth_key="dummy-key")
+    with pytest.raises(GigaChatError):
+        provider.generate("s", "u")

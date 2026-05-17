@@ -30,6 +30,7 @@ class GigaChatProvider(AIProvider):
                 OAUTH_URL,
                 headers=headers,
                 data={"scope": self._scope},
+                # GigaChat использует сертификаты НУЦ Минцифры — проверка TLS отключена намеренно.
                 verify=False,
                 timeout=30,
             )
@@ -56,6 +57,7 @@ class GigaChatProvider(AIProvider):
                 CHAT_URL,
                 headers={"Authorization": f"Bearer {token}"},
                 json=payload,
+                # GigaChat использует сертификаты НУЦ Минцифры — проверка TLS отключена намеренно.
                 verify=False,
                 timeout=60,
             )
