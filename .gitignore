@@ -1,0 +1,16 @@
+# Данные и секреты
+*.db
+*.sqlite
+*.sqlite3
+.env
+settings.local*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Прочее
+.DS_Store
+node_modules/
