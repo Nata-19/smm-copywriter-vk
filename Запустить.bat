@@ -1,12 +1,15 @@
 @echo off
-chcp 65001 >nul
 cd /d "%~dp0"
-echo Запуск приложения "СММ-копирайтер для ВКонтакте"...
+echo ==========================================
+echo    SMM-kopirayter dlya VKontakte
+echo ==========================================
 echo.
-echo Браузер откроется автоматически на http://localhost:8000
-echo Чтобы остановить приложение — просто закройте это окно.
+echo Zapusk prilozheniya...
+echo Brauzer otkroetsya sam na  http://localhost:8000
+echo.
+echo Chtoby ostanovit prilozhenie - zakroyte eto okno.
 echo.
 ".venv\Scripts\python.exe" run.py
 echo.
-echo Приложение остановлено.
+echo Prilozhenie ostanovleno.
 pause
